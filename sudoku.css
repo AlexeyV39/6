@@ -1,0 +1,79 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Arial;background:#f4f5f7;color:#2f3338;touch-action:none}button{border:0;background:none;font:inherit;color:inherit}#app{width:100vw;max-width:520px;height:100dvh;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);display:grid;grid-template-rows:52px 54px minmax(0,1fr) 26px 92px 82px;gap:6px;background:#f5f6f9;overflow:hidden}.top{display:flex;align-items:center;gap:10px}.top button{width:44px;height:44px;border-radius:16px;font-size:30px;color:#5b626b}.series{flex:1;font-size:28px;color:#5b626b}.series b{color:#2563eb}.icons{display:flex;gap:8px}.icons button{width:34px;font-size:24px}.info{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;height:54px;color:#7b818a;font-size:16px}.info .score{text-align:center;display:flex;flex-direction:column;color:#2563eb;font-weight:700}.info small{color:#7b818a;font-weight:400}.info>div:last-child{text-align:right}#pauseBtn{width:26px;height:26px;border-radius:50%;border:2px solid #9ca3af;font-size:14px}main{display:flex;align-items:start;justify-content:center;min-height:0}#board{width:min(97vw,504px);height:min(97vw,504px);max-height:100%;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);background:white;border:2px solid #7d828a;overflow:hidden}.cell{display:flex;align-items:center;justify-content:center;border-right:1px solid #b9bdc4;border-bottom:1px solid #b9bdc4;background:white;color:#2f3338;font-weight:300;font-size:clamp(31px,8.6vw,48px);line-height:1}.cell:nth-child(3n){border-right:3px solid #858a93}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid #858a93}.cell.selected{background:#2f6fd0!important;color:white!important}.cell.related{background:#edf0f5}.cell.same{background:#8db4ff!important}.cell.error{background:#fca5a5!important}.cell.note{font-size:10px;color:#6b7280;white-space:pre-wrap}.boost{display:flex;justify-content:flex-end;padding:0 10px}.boost button{width:42px;height:24px;border-radius:999px;background:#c7ccd3;color:white}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.actions button{height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#676e78}.actions span{font-size:38px;position:relative}.actions small{font-size:15px}.actions em{position:absolute;right:-16px;top:-10px;background:#b8bec6;color:white;font-size:12px;border-radius:999px;padding:2px 7px;font-style:normal}#hintBtn em{background:#2f6fd0}#noteBtn.active span{color:#2563eb}#numbers{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:end}#numbers button{height:74px;border-radius:10px;background:white;color:#2166c5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;font-weight:300;box-shadow:0 4px 12px rgba(15,23,42,.12)}#numbers small{font-size:17px;color:#7b818a;margin-top:6px}#numbers .active{background:#2f6fd0;color:white}#numbers .active small{color:#dbeafe}#numbers .done{opacity:.35}#overlay{position:fixed;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:end;justify-content:center;z-index:50}#overlay[hidden]{display:none}.sheet{width:min(520px,100vw);border-radius:28px 28px 0 0;background:#f5f6f9;padding:10px 24px calc(env(safe-area-inset-bottom) + 24px);text-align:center}.grab{width:42px;height:5px;border-radius:999px;background:#d1d5db;margin:0 auto 24px}.sheet h2{font-size:34px}.sheet button{height:58px;border-radius:12px;background:white;font-size:26px;margin:6px 0;width:100%}.hidden{display:none!important}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:white;padding:10px 14px;border-radius:999px;opacity:0;transition:.18s;z-index:70}#toast.show{opacity:1}@media(max-height:760px){#app{grid-template-rows:46px 48px minmax(0,1fr) 20px 76px 68px;gap:4px}.top button{width:40px;height:40px}.series{font-size:24px}.actions button{height:74px}.actions span{font-size:30px}.actions small{font-size:12px}#numbers button{height:62px;font-size:34px}#numbers small{font-size:14px}.cell{font-size:clamp(26px,7.6vw,40px)}}
+
+/* V14.1 PRO UX — number-first input polish */
+#numbers button.active{
+  background:#2f6fd0!important;
+  color:#fff!important;
+  transform:translateY(-2px);
+}
+#numbers button.active small{
+  color:#dbeafe!important;
+}
+.cell:not(.given){
+  cursor:pointer;
+}
+
+
+/* V14.2 SAFE INPUT */
+.cell.selected{
+  outline:2px solid rgba(47,111,208,.65);
+  outline-offset:-2px;
+}
+
+
+/* V14.3 REAL APP UX — clean single active state */
+.cell.selected{
+  background:#2f6fd0!important;
+  color:#fff!important;
+}
+.cell.same:not(.selected){
+  background:#8db4ff!important;
+  color:#2f3338!important;
+}
+#numbers button.active,
+#numbers button.active-number{
+  background:#2f6fd0!important;
+  color:#fff!important;
+}
+#numbers button.active small,
+#numbers button.active-number small{
+  color:#dbeafe!important;
+}
+
+
+/* V14.4 SMART PENCIL — notes order like real app */
+.cell.note{
+  padding:0!important;
+  font-size:inherit!important;
+}
+
+.noteGrid{
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  align-items:center;
+  justify-items:center;
+  color:#2f3338;
+  font-weight:500;
+  font-size:clamp(10px,2.7vw,15px);
+  line-height:1;
+}
+
+.cell.selected .noteGrid{
+  color:#fff;
+}
+
+.noteGrid span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+}
+
+/* порядок:
+   1 2 3
+   4 5 6
+   7 8 9 */

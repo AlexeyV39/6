@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#f4f5f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="./sudoku.css"><title>Sudoku PRO</title></head><body>
+<div id="app">
+<header class="top"><button id="homeBtn">←</button><div class="series">Серия <b id="streak">0</b></div><div class="icons"><button>☆</button><button>↗</button><button>🎨</button><button id="newBtn">⚙</button></div></header>
+<section class="info"><div>Ошибки: <b id="mistakes">0/3</b></div><div class="score">Счёт: <b id="score">0</b><small id="modeText">Лёгкий</small></div><div><b id="timer">00:00</b> <button id="pauseBtn">Ⅱ</button></div></section>
+<main><div id="board"></div></main>
+<section class="boost"><button>⚡</button></section>
+<section class="actions"><button id="undoBtn"><span>↶</span><small>Отменить</small></button><button id="eraseBtn"><span>⌫</span><small>стирать</small></button><button id="noteBtn"><span>✎ <em id="noteState">OFF</em></span><small>Карандаш</small></button><button id="hintBtn"><span>💡 <em>16</em></span><small>Умная подсказка</small></button></section>
+<section id="numbers"></section>
+</div>
+<div id="overlay" hidden><div class="sheet"><div class="grab"></div><h2 id="sheetTitle">Новая игра</h2><div id="modeSheet"><button data-mode="quick">Быстрое</button><button data-mode="easy">Лёгкий</button><button data-mode="normal">Средний</button><button data-mode="hard">Сложный</button><button data-mode="expert">эксперт</button><button data-mode="extreme">Экстремальный</button><button data-mode="normal">16×16</button></div><div id="resultBox" class="hidden"><p id="resultText"></p><button id="againBtn">Новая игра</button></div></div></div>
+<div id="toast"></div><script src="./sudoku.js"></script></body></html>

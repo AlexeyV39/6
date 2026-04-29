@@ -1,0 +1,2 @@
+V14.4 SMART PENCIL
+Sudoku: pencil notes are positioned in a 3x3 mini-grid (1-9) like real apps. Invalid candidates blocked if number exists in row/column/box.

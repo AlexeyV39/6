@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2048 PRO">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<link rel="stylesheet" href="./game2048.css">
+<title>2048 PRO</title>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="homeBtn" class="icon">🏠</button>
+    <div class="brand">
+      <b>2048 <span>PRO</span></b>
+      <small>Собери плитку 2048</small>
+    </div>
+    <button id="themeBtn" class="icon">🎨</button>
+  </header>
+
+  <section class="stats">
+    <div><small>Счёт</small><b id="score">0</b></div>
+    <div><small>Лучший</small><b id="best">0</b></div>
+    <button id="newBtn">↻ Новая</button>
+  </section>
+
+  <section class="mini-stats"><span>Игр: <b id="gamesPlayed">0</b></span><span>Побед: <b id="wins2048">0</b></span><span>Макс: <b id="maxTile">0</b></span></section>
+
+  <main class="board-wrap">
+    <div id="board" class="board" aria-label="Поле 2048"></div>
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlayTitle">Победа!</h2>
+        <p id="overlayText">Продолжить игру?</p>
+        <div class="overlay-actions">
+          <button id="continueBtn">Продолжить</button>
+          <button id="restartBtn">Новая</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  
+
+  <footer class="hint">
+    Свайпай по полю или используй стрелки
+  </footer>
+</div>
+<script src="./game2048.js"></script>
+</body>
+</html>
